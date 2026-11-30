@@ -1,12 +1,18 @@
 # iOS App Store screenshots (v1.1.0)
 
-6.9" iPhone display (iPhone 17 Pro Max), **1320 x 2868 px portrait**, captured from the real app in the iOS Simulator.
-Upload these in the iPhone **6.9" Display** slot only. App Store Connect scales them for the other iPhone sizes.
+Two size sets, captured natively from the real app in the iOS Simulator (no scaling):
+
+| Folder | Device | Size | Use |
+|--------|--------|------|-----|
+| `iphone-6.3in_1206x2622/` | iPhone 17 Pro | **1206 x 2622 px** | **Upload this one.** It is what App Store Connect's iPhone 6.1" / 6.3" slot accepts (1206x2622 or 1179x2556). |
+| `iphone-6.9in_1320x2868/` | iPhone 17 Pro Max | 1320 x 2868 px | Optional, only for a 6.9" slot if App Store Connect shows one. |
+
+Both sets have the same screens and numbering.
 
 Demo data: fictional company "Cedar & Stone Landscaping" (fake logo, brand color #1F6B4A, accent #D98A2B), with a fictional
 bid and invoice for "Margaret & Daniel Okafor". The onboarding screens use the app's default blue, as a new user sees them.
 
-## Upload set (`dark/`, numeric order, App Store Connect allows 10)
+## Upload set (`dark/` in either folder, numeric order, App Store Connect allows 10)
 
 | # | Screen |
 |---|--------|
@@ -28,7 +34,7 @@ bid and invoice for "Margaret & Daniel Okafor". The onboarding screens use the a
 ## Extras (`dark/extras/`, `light/extras/`)
 
 Spare screens to swap in: machinery and labor, grand total with export buttons, settings branding/logo,
-onboarding business setup, onboarding tax and terms, color picker, paver calculator (light).
+onboarding business setup, onboarding tax and terms, paver calculator (light). The 6.9" extras also include the color picker.
 
 Not included: onboarding step 1 (welcome), because its text still says the app "does not collect data".
 Add it once that text is corrected.
