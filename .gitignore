@@ -41,3 +41,8 @@ fastlane/play-store-key.json
 fastlane/asc/
 fastlane/screenshots/
 *.p8
+
+# Local-only: personal contact export, build binaries, App Review contact details
+QPE_contacts.csv
+builds/
+fastlane/metadata/review_information/
