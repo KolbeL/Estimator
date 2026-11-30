@@ -5,17 +5,17 @@
     
     
       
-      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.0008978">
+      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.0008563">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="1: bundleRelease" time="37.8965736">
+      <testcase classname="fastlane.lanes" name="1: bundleRelease" time="40.1568143">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="2: upload_to_play_store" time="27.3308511">
+      <testcase classname="fastlane.lanes" name="2: upload_to_play_store" time="25.1199459">
         
       </testcase>
     
