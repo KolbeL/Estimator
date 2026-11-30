@@ -4,7 +4,7 @@ Where this goes: App Store Connect > your app > the version > **App Review Infor
 Fill in the three `[BRACKETED]` items first. Delete this header before pasting.
 
 Before resubmitting, also see "Before you resubmit" at the bottom. The notes below say account
-deletion exists in the app; that is only true once the next build ships it.
+deletion exists in the app; it ships in build 5 and later (build 4 crashed on iOS 27 and must not be submitted).
 
 ---
 
@@ -25,7 +25,8 @@ and export that as a PDF. PDFs are shared with the customer through the standard
 is free, with no ads and no in-app purchases.
 
 **3. How to use the main features**
-No account or login is required for any feature. Everything below works on first launch.
+No account or login is required for any feature, and no sample files are needed. Everything below works on
+first launch.
 - First launch shows a short setup: pick a trade, enter business info (name, phone, email, optional logo),
   set tax rate and terms. All of it can be skipped or edited later in Settings (gear icon).
 - Tap **New**, then enter a customer name (required).
@@ -81,14 +82,25 @@ Use a TestFlight build of the exact build you are submitting. Start the recordin
 5. Export Bid: show the share sheet with the PDF.
 6. Export Invoice: set deposit, export, show the share sheet.
 7. Settings: show company info, logo, theme colors, appearance.
-8. Cloud Sync: create an account, sign out, sign in with the demo account, save an estimate to the cloud.
-9. Delete Account: show the confirmation and the result.
+8. Cloud Sync: create a NEW throwaway account (registration), sign out, sign in again (login), save an estimate
+   to the cloud.
+9. Delete Account: delete that same throwaway account from step 8 (Settings > Cloud Sync > Delete account,
+   enter the password, confirm) and show the result. Do NOT delete the demo account: the reviewer needs it.
+   Optionally show signing in with the demo account before ending the recording.
+
+Apple also asks the recording to cover user-generated content (reporting and blocking) and paid content. The
+app has neither, which the notes state, so there is nothing to show for them.
 
 ## Before you resubmit
 
-- **Account deletion is in the code (commit 40717ab) but not in the rejected build 3.** It needs a new build
-  (build 4). Test it on a real account first: the Firestore security rules are not in this repo, so confirm
-  they allow the owner to delete their own settings, estimates and photos.
-- The onboarding welcome text still says the app "does not collect data". Fix it in the same build.
+- **Submit build 5 or later, never build 4.** Build 4 crashed at launch on iOS 27 (no UIScene lifecycle); build 5
+  fixes it. Apple tests on physical devices, so launch the exact TestFlight build on a real iPhone first.
+- Account deletion is in build 5 (commit 40717ab plus the iOS 27 fix). Test it on a real throwaway account first:
+  the Firestore security rules are not in this repo, so confirm they allow the owner to delete their own
+  settings, estimates and photos.
+- The onboarding welcome text still says the app "does not collect data". It was deliberately left as is; consider
+  changing it, since Cloud Sync does store data when the user opts in.
 - Create a demo Cloud Sync account for the reviewer, and fill in the bracketed items above.
 - The privacy policy at qpe.sodamoney.dev should say accounts can be deleted inside the app.
+- Screenshots (Guideline 2.3.3) must show the app in use. The set includes bid and invoice PDF previews
+  (output of the app); the other screenshots are in-app screens.
