@@ -163,6 +163,10 @@ document.addEventListener('alpine:init', () => {
     authLoading: false,
     syncStatus: '',
     showCreateAccount: false,
+    deleteAccountOpen: false,
+    deletePassword: '',
+    deleteError: '',
+    deleteLoading: false,
     firebaseReady: false,
 
     invoiceModalOpen: false,
@@ -1143,6 +1147,53 @@ Any additional work beyond the services listed above may incur extra charges.`,
 
     signOut() { fbSignOut(); },
 
+    // Emails a password-reset link to the address typed in the sign-in box. The confirmation is the same
+    // whether or not an account exists, so it can't be used to discover who has an account.
+    async forgotPassword() {
+      this.authError = '';
+      const email = (this.authEmail || '').trim();
+      if (!email) { this.authError = 'Enter your email address above, then tap Forgot password.'; return; }
+      this.authLoading = true;
+      try {
+        await fbSendPasswordReset(email);
+      } catch (e) {
+        if (e.code !== 'auth/user-not-found') {
+          this.authError = this._friendlyAuthError(e.code);
+          this.authLoading = false;
+          return;
+        }
+      }
+      this.authLoading = false;
+      this._notice(`If an account exists for ${email}, we've emailed a link to reset the password.\n\nNot there in a few minutes? Check your spam folder.`);
+    },
+
+    openDeleteAccount() {
+      this.deletePassword = '';
+      this.deleteError = '';
+      this.deleteAccountOpen = true;
+    },
+    closeDeleteAccount() {
+      if (this.deleteLoading) return;
+      this.deleteAccountOpen = false;
+      this.deletePassword = '';
+      this.deleteError = '';
+    },
+    // Deletes the cloud account and all of its cloud data. Anything saved only on this device is left alone.
+    async confirmDeleteAccount() {
+      if (!this.deletePassword) { this.deleteError = 'Enter your password to confirm.'; return; }
+      this.deleteError = '';
+      this.deleteLoading = true;
+      try {
+        await fbDeleteAccount(this.deletePassword);
+        this.deleteAccountOpen = false;
+        this.deletePassword = '';
+        this.loadedCloudId = null;
+        this._notice('Your account and all of its cloud data have been deleted.\n\nSettings and bids stored on this device were not affected.');
+      } catch (e) {
+        this.deleteError = this._friendlyAuthError(e.code);
+      } finally { this.deleteLoading = false; }
+    },
+
     async syncFromCloud() {
       if (!this.authUser || !window._fbReady) return;
       try {
@@ -1173,6 +1224,9 @@ Any additional work beyond the services listed above may incur extra charges.`,
         'auth/weak-password':      'Password must be at least 6 characters.',
         'auth/invalid-credential': 'Incorrect email or password.',
         'auth/too-many-requests':  'Too many attempts. Please try again later.',
+        'auth/network-request-failed': 'Could not reach the server. Check your connection and try again.',
+        'auth/requires-recent-login': 'For your security, please sign out, sign back in, and try again.',
+        'permission-denied':       'The cloud data could not be deleted, so your account was kept. Please try again.',
       };
       return msgs[code] || 'Something went wrong. Please try again.';
     },
@@ -1471,7 +1525,7 @@ Any additional work beyond the services listed above may incur extra charges.`,
     // True while any pop-up is open, so the page behind it can be locked
     anyModalOpen() {
       return !!(this.openModal || this.contactModalOpen || this.prefabPickerOpen || this.invoiceModalOpen ||
-        this.calcModalOpen || this.templateManagerOpen || this.confirmMessage || this.noticeMessage || this.colorPickerOpen || this.rateModalOpen || this.onboardingStep > 0);
+        this.calcModalOpen || this.templateManagerOpen || this.confirmMessage || this.noticeMessage || this.deleteAccountOpen || this.colorPickerOpen || this.rateModalOpen || this.onboardingStep > 0);
     },
     setBulkMaterial(id) {
       const m = this.bulkMaterials.find(x => x.id === id);

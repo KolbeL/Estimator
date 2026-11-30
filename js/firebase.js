@@ -27,6 +27,32 @@ function fbSignOut() {
   return window._fbAuth.signOut();
 }
 
+// Emails a password-reset link (Firebase hosts the reset page)
+function fbSendPasswordReset(email) {
+  return window._fbAuth.sendPasswordResetEmail(email);
+}
+
+// Permanently deletes the signed-in account and everything stored for it in the cloud.
+// Re-checks the password first (required by Firebase for sensitive actions), then removes the Firestore
+// data (settings, estimates and their photos) BEFORE deleting the login, because the data rules only
+// allow the signed-in owner to touch it.
+async function fbDeleteAccount(password) {
+  const user = window._fbAuth.currentUser;
+  if (!user) throw { code: 'auth/no-current-user' };
+  const cred = firebase.auth.EmailAuthProvider.credential(user.email, password);
+  await user.reauthenticateWithCredential(cred);
+
+  const uid = user.uid;
+  const estimates = await window._fbDb.collection(`users/${uid}/estimates`).get();
+  for (const est of estimates.docs) {
+    const photos = await est.ref.collection('photos').get();
+    for (const p of photos.docs) await p.ref.delete();
+    await est.ref.delete();
+  }
+  await window._fbDb.doc(`users/${uid}/data/settings`).delete();
+  await user.delete();
+}
+
 async function fbSaveSettings(uid, settings) {
   return window._fbDb.doc(`users/${uid}/data/settings`).set(settings);
 }
