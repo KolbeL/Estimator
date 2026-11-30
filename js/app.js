@@ -509,6 +509,7 @@ Any additional work beyond the services listed above may incur extra charges.`,
       }
       this.applyTheme();
       this.applyDarkMode();
+      this._shrinkExistingLogo();
       this.$watch('settings.primaryColor', () => this.applyTheme());
       this.$watch('settings.accentColor',  () => this.applyTheme());
       this.$watch('settings.darkMode',     () => this.applyDarkMode());
@@ -598,19 +599,28 @@ Any additional work beyond the services listed above may incur extra charges.`,
         fbOnAuthChange(async (user) => {
           this.authUser = user ? { uid: user.uid, email: user.email } : null;
           if (user) {
+            let cloud;
             try {
-              const cloud = await fbLoadSettings(user.uid);
-              if (cloud) {
-                this._skipSettingsSave = true;
-                Object.assign(this.settings, cloud);
-                this.$nextTick(() => { this._skipSettingsSave = false; });
-                localStorage.setItem('estimator-settings', JSON.stringify(this.settings));
-                this.applyTheme();
-                this.applyDarkMode();
-                this.syncStatus = 'loaded';
-                setTimeout(() => { this.syncStatus = ''; }, 3000);
-              }
-            } catch (_) {}
+              cloud = await fbLoadSettings(user.uid);
+            } catch (_) {
+              // Couldn't read the cloud copy: don't upload anything, so a good cloud copy is never overwritten
+              this.syncStatus = 'error';
+              return;
+            }
+            if (cloud) {
+              this._skipSettingsSave = true;
+              Object.assign(this.settings, cloud);
+              this.$nextTick(() => { this._skipSettingsSave = false; });
+              localStorage.setItem('estimator-settings', JSON.stringify(this.settings));
+              this.applyTheme();
+              this.applyDarkMode();
+              this.syncStatus = 'loaded';
+              setTimeout(() => { this.syncStatus = ''; }, 3000);
+            } else {
+              // Nothing in the cloud for this account yet (a brand-new account): upload what's on this device now,
+              // instead of waiting for the next edit
+              this.saveSettings();
+            }
           }
         });
       }
@@ -1084,9 +1094,51 @@ Any additional work beyond the services listed above may incur extra charges.`,
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => { this.settings.logo = e.target.result; this.settings.logoName = file.name || ''; };
+      reader.onload = async (e) => {
+        // Shrink first: settings (logo included) sync to a single cloud document that is capped at 1 MB, so a
+        // full-size photo-sized logo made every settings sync fail
+        this.settings.logo = await this._shrinkLogo(e.target.result);
+        this.settings.logoName = file.name || '';
+      };
       reader.readAsDataURL(file);
       event.target.value = ''; // lets the same file be chosen again
+    },
+    // Scales a logo down to at most 600 px on its longest side. Keeps transparency (PNG) unless the result is
+    // still large, then falls back to JPEG on white. Returns the original if the image can't be decoded.
+    _shrinkLogo(dataUrl) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const MAX = 600;
+            const r = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+            const w = Math.max(1, Math.round(img.naturalWidth * r));
+            const h = Math.max(1, Math.round(img.naturalHeight * r));
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            let out = /^data:image\/jpe?g/i.test(dataUrl) ? canvas.toDataURL('image/jpeg', 0.85) : canvas.toDataURL('image/png');
+            if (out.length > 500000) {
+              ctx.globalCompositeOperation = 'destination-over';
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              out = canvas.toDataURL('image/jpeg', 0.85);
+            }
+            resolve(out.length < dataUrl.length || dataUrl.length > 400000 ? out : dataUrl);
+          } catch (_) { resolve(dataUrl); }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    },
+    // A logo saved by an earlier version may be far too big to sync; shrink it once (the settings watcher
+    // then uploads the smaller copy)
+    async _shrinkExistingLogo() {
+      const logo = this.settings.logo;
+      if (!logo || logo.length < 300000) return;
+      const small = await this._shrinkLogo(logo);
+      if (small !== logo && this.settings.logo === logo) this.settings.logo = small;
     },
     removeLogo() {
       this.settings.logo = null;
@@ -1117,7 +1169,7 @@ Any additional work beyond the services listed above may incur extra charges.`,
         this.syncStatus = 'saving';
         fbSaveSettings(this.authUser.uid, this.settings)
           .then(() => { this.syncStatus = 'saved'; setTimeout(() => { this.syncStatus = ''; }, 3000); })
-          .catch(() => { this.syncStatus = 'error'; setTimeout(() => { this.syncStatus = ''; }, 5000); });
+          .catch(() => { this.syncStatus = 'error'; }); // stays visible until the next successful sync
       }
     },
 
