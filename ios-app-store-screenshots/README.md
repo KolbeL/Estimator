@@ -12,23 +12,23 @@ bid and invoice for "Margaret & Daniel Okafor". The onboarding screens use the a
 |---|--------|
 | 01 | Estimate: client info and scope of work |
 | 02 | Materials |
-| 03 | Material calculator (pavers) |
-| 04 | Scope templates for the trade |
-| 05 | Export Invoice: deposit and balance due |
-| 06 | Exported bid PDF |
-| 07 | Exported invoice PDF |
-| 08 | Onboarding: pick your trade |
-| 09 | Customization: theme colors, appearance, branding |
-| 10 | Onboarding: set up your business |
+| 03 | Material calculator: paver results |
+| 04 | Material calculator: all 14 calculators |
+| 05 | Scope templates for the trade |
+| 06 | Export Invoice: deposit and balance due |
+| 07 | Exported bid PDF |
+| 08 | Exported invoice PDF |
+| 09 | Onboarding: pick your trade |
+| 10 | Customization: theme colors, appearance, branding |
 
 ## Light set (`light/`, optional alternate, same numbers as dark)
 
-01, 03, 05, 08, 09. The PDF screens look the same in either mode, so they are in the dark set only.
+01, 04, 06, 09, 10. The PDF screens look the same in either mode, so they are in the dark set only.
 
 ## Extras (`dark/extras/`, `light/extras/`)
 
 Spare screens to swap in: machinery and labor, grand total with export buttons, settings branding/logo,
-onboarding tax and terms, color picker.
+onboarding business setup, onboarding tax and terms, color picker, paver calculator (light).
 
 Not included: onboarding step 1 (welcome), because its text still says the app "does not collect data".
 Add it once that text is corrected.
