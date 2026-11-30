@@ -1,23 +1,41 @@
-Quick Project Estimator helps contractors and tradespeople build professional, accurate project estimates in minutes — right from your phone.
+Quick Project Estimator is the fastest way for contractors, tradespeople and small businesses to create professional bids and invoices, figure out materials, and send polished PDF estimates to clients - with no ads and no subscription.
 
-WORKS FOR YOUR TRADE
-Pick from 16 built-in trade templates — Landscaping, Painting, Plumbing, Roofing, HVAC, Flooring, Fencing, Drywall, Pool/Spa, Solar, Electrical, Concrete/Masonry, General Contracting, Door/Window, Interior Design, and Handyman — each with ready-to-use scope-of-work items you can save and reuse across every future estimate.
+BIDS AND INVOICES IN MINUTES
+Landscaper, painter, plumber, roofer, concrete crew, handyman or general contractor - if you quote jobs, this app is built for you. Build an estimate on your phone at the job site, then share a branded PDF before you leave the driveway.
 
-BUILD ESTIMATES FAST
-- Add scope-of-work items with titles and descriptions
-- Break down costs by Materials, Machinery Rentals, Labor, and Miscellaneous fees
-- Attach job-site photos directly to an estimate
-- Auto-calculated line totals and grand total, no manual math
+EVERYTHING IN YOUR ESTIMATE:
+• Client info - customer name, address and project details
+• Scope of Work - describe every phase of the job in plain language
+• Materials - line items with quantity, unit price and automatic totals
+• Labor - your daily rate and number of days
+• Equipment and machinery rentals - hidden from the PDF if unused
+• Miscellaneous costs - permits, dump fees, delivery, anything else
+• Project photos - attach job-site photos with captions
+• Timeline - estimated start and completion dates
+• Sales tax - one editable rate applied to materials and equipment
+• Grand total - updates as you build
 
-LOOK PROFESSIONAL
-- Add your company logo, contact info, and license numbers once — they appear automatically on every estimate
-- Include your own terms & conditions boilerplate
-- Export polished, client-ready PDF estimates and share them instantly
+TRADE TEMPLATES:
+Pick your trade and start with ready-made scope templates, then edit, add or remove your own. Drop a saved template into any bid with one tap.
 
-STAY IN SYNC
-Create a free account to sync your business settings and saved estimates across all your devices — completely optional, and never required to use the app.
+14 BUILT-IN MATERIAL CALCULATORS:
+Stop guessing quantities. Enter your measurements and add the result straight to your bid as a material line.
+• Concrete - slabs, footings, walls, round slabs, columns, curb and gutter, stairs and custom shapes, in cubic yards or bags
+• Gravel and bulk materials - crushed gravel, pea gravel, road base, river rock, cobble, lava rock, sand, topsoil and mulch, by the yard or the ton, with optional compaction
+• Paint, drywall, flooring, baseboard and sod
+• Pavers, block wall and fence
+• Roofing, deck and wall framing
+• Excavation and haul-off
+Every calculator has a "How it's calculated" button showing the formula, the assumptions and what is not included.
 
-NO ADS. NO CATCH.
-Quick Project Estimator is free to use, with no ads and no hidden fees. Your data is never sold or shared for advertising.
+FROM ESTIMATE TO INVOICE:
+Export a professional, branded bid, then switch to an invoice when the job is won. Invoices start from your bid, so you can adjust amounts, add items and subtract a deposit to show the balance due. Your invoice is saved with the bid. Re-open any saved PDF to edit and regenerate it later. Share through the iOS Share Sheet - text, email, AirDrop or save to Files.
 
-Perfect for small businesses and independent contractors who want to spend less time on paperwork and more time on the job.
+YOUR BRANDING, YOUR WAY:
+Add your company name, logo, phone, email, website and license numbers. Set separate bid and invoice terms and conditions, and pick your brand colors. It all appears on every bid and invoice. Settings save automatically.
+
+FREE CLOUD SYNC (OPTIONAL):
+Create a free account to sync your business settings and saved bids and invoices across your devices. No credit card required.
+
+PRIVACY FIRST:
+No ads. No selling your data. No third-party tracking. Your bids and invoices are your business, and they stay that way.
