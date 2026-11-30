@@ -36,3 +36,8 @@ fastlane/play-store-key.json
 
 # Release bundles
 *.aab
+
+# App Store Connect API key + issuer ID, and staged screenshots
+fastlane/asc/
+fastlane/screenshots/
+*.p8

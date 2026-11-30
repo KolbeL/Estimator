@@ -1,2 +1,8 @@
 json_key_file("fastlane/play-store-key.json")
 package_name("com.sodamoney.quickprojectestimator")
+
+for_platform :ios do
+  app_identifier("com.sodamoney.quickprojectestimator")
+  # Team ID: developer.apple.com > Account > Membership details. Not a secret (it is also in the Xcode project).
+  team_id("F7DH3BK76B")
+end
