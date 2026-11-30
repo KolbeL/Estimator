@@ -114,13 +114,14 @@ platform :ios do
     upload_to_testflight(api_key: key, skip_waiting_for_build_processing: true)
   end
 
-  # Copies the dark-mode set into fastlane/screenshots/en-US (git-ignored) in upload order
+  # Copies the dark-mode set (1206x2622, the size ios-app-store-screenshots/README.md says to upload) into
+  # fastlane/screenshots/en-US (git-ignored) in upload order
   private_lane :stage_screenshots do
     root = File.expand_path("..", __dir__)
     dest = "#{root}/fastlane/screenshots/en-US"
     FileUtils.rm_rf("#{root}/fastlane/screenshots")
     FileUtils.mkdir_p(dest)
-    Dir["#{root}/ios-app-store-screenshots/dark/*.png"].sort.each { |f| FileUtils.cp(f, dest) }
+    Dir["#{root}/ios-app-store-screenshots/iphone-6.3in_1206x2622/dark/*.png"].sort.each { |f| FileUtils.cp(f, dest) }
   end
 
   desc "Upload the store listing (text + screenshots) only. No build, no submission"
